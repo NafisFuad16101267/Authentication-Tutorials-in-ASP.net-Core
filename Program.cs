@@ -1,3 +1,4 @@
+using FirstCoreMVCWebApplication.Model;
 using Microsoft.Extensions.Options;
 
 namespace FirstCoreMVCWebApplication
@@ -10,14 +11,17 @@ namespace FirstCoreMVCWebApplication
 
             // Add MVC Services to the container.
             // This service provides controllers, views, tempdata, viewbag, viewdata etc.
-            builder.Services.AddMvc();
+            builder.Services.AddMvc(options => 
+            {
+                options.Filters.Add(new CustomAuthorizationFilterAttribute());
+            });
 
             builder.Services.AddAuthentication(Options =>
             {
                 Options.DefaultScheme = "MyCookieAuth";
             }).AddCookie("MyCookieAuth", Options => 
             {
-                Options.Cookie.Name = "UserSessionCookie";
+                Options.Cookie.Name = "ZZTLUserSessionCookie";
                 Options.LoginPath = "/Account/Login";
             });
 
